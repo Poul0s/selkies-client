@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Fullscreen Selkies client with keyboard capture",
   "author": "Paul Salamé",
+  "license": "MIT",
   "main": "src/main.js",
   "desktopName": "selkies-client.desktop",
   "scripts": {

@@ -11,6 +11,13 @@ session instead of the local desktop.
 - Hardened window: sandboxed renderer, navigation limited to the server origin, permission allow-list, certificate pinning
 - Optional embedded **Tailscale** (no install, no admin rights) for the profiles that ask for it, see [Tailscale](#tailscale-optional)
 
+## Download
+
+Pre-built binaries are available on the [Releases](https://github.com/Poul0s/selkies-client/releases/latest) page:
+
+- **Linux (`x86_64`)**: `Selkies Client-<version>-linux.AppImage` (`chmod +x`, add `--appimage-extract-and-run` if FUSE is unavailable)
+- **Windows (`x86_64`)**: `Selkies Client-<version>-win.exe` (portable, self-signed — click *More info → Run anyway* if SmartScreen warns)
+
 ## Quick start
 
 ```sh
@@ -258,3 +265,7 @@ src/ui/                launcher (index.html, app.js, style.css, preload.js)
 build/icon.png   application icon
 Makefile         install / start / build / sign
 ```
+
+## License
+
+Released under the [MIT License](LICENSE).
