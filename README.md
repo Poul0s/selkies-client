@@ -5,7 +5,7 @@ It opens a Selkies web UI in a locked-down window and captures the keyboard
 (Keyboard Lock API) so that system shortcuts (Alt+Tab, Super, …) go to the remote
 session instead of the local desktop.
 
-- Linux (AppImage) and Windows (portable `.exe`) builds, **no root / admin rights needed**
+- Linux (AppImage) and Windows (per-user installer or portable `.exe`) builds, **no root / admin rights needed**
 - Multiple server profiles, credentials kept out of the config file if you want
 - Hooks run when the keyboard is captured/released (e.g. switch your window manager to a passthrough mode)
 - Hardened window: sandboxed renderer, navigation limited to the server origin, permission allow-list, certificate pinning
@@ -16,7 +16,9 @@ session instead of the local desktop.
 Pre-built binaries are available on the [Releases](https://github.com/Poul0s/selkies-client/releases/latest) page:
 
 - **Linux (`x86_64`)**: `Selkies Client-<version>-linux.AppImage` (`chmod +x`, add `--appimage-extract-and-run` if FUSE is unavailable)
-- **Windows (`x86_64`)**: `Selkies Client-<version>-win.exe` (portable, self-signed — click *More info → Run anyway* if SmartScreen warns)
+- **Windows (`x86_64`)**, self-signed (click *More info → Run anyway* if SmartScreen warns), no admin rights:
+  - `Selkies Client-<version>-win-setup.exe`: installer for the current user (recommended);
+  - `Selkies Client-<version>-win-portable.exe`: nothing to install, slower to start.
 
 ## Quick start
 
@@ -231,16 +233,20 @@ Everything goes through the `Makefile` (run `make help`):
 | --- | --- |
 | `make sidecar` | Tailscale sidecar for linux/amd64 and windows/amd64 in `sidecar/bin/` (Go; the first build downloads the Go toolchain and modules) |
 | `make sidecar-test` | Go tests of the sidecar (SOCKS5 server and destination policy) |
-| `make build` | Sidecar + Linux AppImage + Windows portable exe |
+| `make build` | Sidecar + Linux AppImage + Windows installer and portable exe |
 | `make build-linux` | `dist/Selkies Client-<version>-linux.AppImage` |
-| `make build-win` | `dist/Selkies Client-<version>-win.exe` (signed) |
+| `make build-win` | `dist/Selkies Client-<version>-win-setup.exe` and `…-win-portable.exe` (signed) |
 | `make cert` | Regenerate the self-signed code-signing certificate in `certs/` |
 | `make clean` / `make distclean` | Remove `dist/` / also `node_modules/`, `certs/`, `tools/`, `sidecar/bin/` |
 
 Notes:
 
-- Both targets are built from Linux. The AppImage can be run with
+- Both platforms are built from Linux (the Windows installer needs `wine`). The AppImage can be run with
   `chmod +x` (add `--appimage-extract-and-run` if FUSE is unavailable).
+- **Windows installer** (NSIS, one click): installs for the current user only, without UAC or admin rights,
+  and creates desktop and Start menu shortcuts. Prefer it on managed corporate machines: the portable exe
+  unpacks itself at every launch and can be very slow to start there. Both use the same configuration in
+  `%APPDATA%\selkies-client\`.
 - **Signing**: `make build-win` creates a self-signed certificate (`certs/`,
   password `selkies`, override with `CERT_PASS=…`) and signs the exe with
   `osslsigncode`. The one bundled with electron-builder needs libcrypto 1.1,
